@@ -8,7 +8,7 @@ import {
 
 import { Toaster } from "sonner";
 import { AdminAuthProvider } from "./context/AdminAuthContext";
-import { lazy, Suspense } from "react";
+import { Suspense } from "react";
 
 import "./App.css";
 
@@ -18,24 +18,56 @@ import ScrollToTop from "./components/ScrollToTop";
 
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 
-const HomePage = lazy(() => import("./pages/HomePage"));
-const AboutPage = lazy(() => import("./pages/AboutPage"));
-const SkillsPage = lazy(() => import("./pages/SkillsPage"));
-const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
-const ContactPage = lazy(() => import("./pages/ContactPage"));
+import HomePage from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
+import SkillsPage from "./pages/SkillsPage";
+import ProjectsPage from "./pages/ProjectsPage";
+import ContactPage from "./pages/ContactPage";
 
-const AdminLoginPage = lazy(() => import("./pages/admin/AdminLoginPage"));
-const ResumeManagerPage = lazy(() => import("./pages/admin/ResumeManagerPage"));
+import AdminLoginPage from "./pages/admin/AdminLoginPage";
+import ResumeManagerPage from "./pages/admin/ResumeManagerPage";
 
 // Page loading fallback
+
 function PageLoader() {
   return (
-    <div className="flex min-h-[60vh] items-center justify-center bg-[#070d19]">
-      <div className="flex flex-col items-center gap-4">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-blue-500/20 border-t-blue-500" />
-
-        <p className="text-sm text-slate-400">Loading...</p>
+    <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#070d19] px-5">
+      {/* Logo */}
+      <div className="mb-7 flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-400/20 bg-slate-900 shadow-lg shadow-blue-500/10">
+        <span className="text-2xl font-extrabold tracking-tight text-cyan-400">
+          GP.
+        </span>
       </div>
+
+      {/* Name */}
+      <h2 className="text-2xl font-bold tracking-tight text-white">
+        Ganesh Prasad
+      </h2>
+
+      {/* Profession */}
+      <p className="mt-2 text-sm text-slate-400">
+        Full-Stack Developer <span className="text-slate-600">|</span> MERN
+        Stack
+      </p>
+
+      {/* Progress */}
+      <div className="mt-8 h-[2px] w-40 overflow-hidden rounded-full bg-slate-800">
+        <div className="h-full w-1/2 animate-[loader_1.5s_ease-in-out_infinite] rounded-full bg-cyan-400" />
+      </div>
+
+      {/* Loading text */}
+      <p className="mt-5 text-[10px] font-semibold tracking-[0.25em] text-slate-500">
+        LOADING PORTFOLIO...
+      </p>
+
+      <style>
+        {`
+          @keyframes loader {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(200%); }
+          }
+        `}
+      </style>
     </div>
   );
 }
@@ -49,14 +81,14 @@ function AppLayout() {
   const isPrivateLayout = isAdminRoute || isLoginRoute;
 
   return (
-    <>
-      <ScrollToTop />
+    <Suspense fallback={PageLoader}>
+      <>
+        <ScrollToTop />
 
-      <div className="min-h-screen flex flex-col bg-[#070d19] text-slate-100">
-        {!isPrivateLayout && <Navbar />}
+        <div className="min-h-screen flex flex-col bg-[#070d19] text-slate-100">
+          {!isPrivateLayout && <Navbar />}
 
-        <main className="flex-grow">
-          <Suspense fallback={<PageLoader />}>
+          <main className="flex-grow">
             <Routes>
               {/* Public Routes */}
               <Route path="/" element={<HomePage />} />
@@ -101,12 +133,12 @@ function AppLayout() {
                 }
               />
             </Routes>
-          </Suspense>
-        </main>
+          </main>
 
-        {!isPrivateLayout && <Footer />}
-      </div>
-    </>
+          {!isPrivateLayout && <Footer />}
+        </div>
+      </>
+    </Suspense>
   );
 }
 
