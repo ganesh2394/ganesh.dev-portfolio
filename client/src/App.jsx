@@ -32,40 +32,72 @@ const ResumeManagerPage = lazy(() => import("./pages/admin/ResumeManagerPage"));
 
 function PageLoader() {
   return (
-    <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#070d19] px-5">
-      {/* Logo */}
-      <div className="mb-7 flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-400/20 bg-slate-900 shadow-lg shadow-blue-500/10">
-        <span className="text-2xl font-extrabold tracking-tight text-cyan-400">
-          GP.
-        </span>
+    <div className="relative flex min-h-[70vh] flex-col items-center justify-center overflow-hidden bg-[#070d19] px-5">
+      {/* Background Glow */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/[0.06] blur-[100px]" />
+
+      {/* Main Content */}
+      <div className="relative z-10 flex flex-col items-center text-center">
+        {/* Logo */}
+        <div className="mb-8 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.03] shadow-[0_0_40px_rgba(34,211,238,0.08)]">
+          <img
+            src="/gp-logo.svg"
+            alt="GP Logo"
+            width="64"
+            height="64"
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+            className="h-14 w-14 object-contain"
+          />
+        </div>
+
+        {/* Name */}
+        <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          Ganesh Prasad
+        </h2>
+
+        {/* Profession */}
+        <p className="mt-3 text-sm font-medium tracking-wide text-slate-400">
+          Full-Stack Developer
+          <span className="mx-2 text-cyan-400">•</span>
+          MERN Stack
+        </p>
+
+        {/* Short Description */}
+        <p className="mt-5 max-w-xs text-sm leading-6 text-slate-500">
+          Building modern, responsive and user-friendly web experiences.
+        </p>
+
+        {/* Animated Loader */}
+        <div className="mt-10 h-[3px] w-48 overflow-hidden rounded-full bg-slate-800 sm:w-56">
+          <div className="h-full w-1/2 animate-[loader_1.5s_ease-in-out_infinite] rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.5)]" />
+        </div>
+
+        {/* Loading Status */}
+        <div className="mt-2 flex items-center gap-2">
+          <p className="text-[10px] font-semibold tracking-[0.22em] text-slate-500">
+            PREPARING YOUR EXPERIENCE
+          </p>
+        </div>
       </div>
 
-      {/* Name */}
-      <h2 className="text-2xl font-bold tracking-tight text-white">
-        Ganesh Prasad
-      </h2>
-
-      {/* Profession */}
-      <p className="mt-2 text-sm text-slate-400">
-        Full-Stack Developer <span className="text-slate-600">|</span> MERN
-        Stack
-      </p>
-
-      {/* Progress */}
-      <div className="mt-8 h-[2px] w-40 overflow-hidden rounded-full bg-slate-800">
-        <div className="h-full w-1/2 animate-[loader_1.5s_ease-in-out_infinite] rounded-full bg-cyan-400" />
+      {/* Bottom Text */}
+      <div className="absolute bottom-7 text-center">
+        <p className="text-[10px] tracking-wider text-slate-600">
+          DESIGNED & DEVELOPED WITH PASSION
+        </p>
       </div>
-
-      {/* Loading text */}
-      <p className="mt-5 text-[10px] font-semibold tracking-[0.25em] text-slate-500">
-        LOADING PORTFOLIO...
-      </p>
 
       <style>
         {`
           @keyframes loader {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(200%); }
+            0% {
+              transform: translateX(-100%);
+            }
+            100% {
+              transform: translateX(200%);
+            }
           }
         `}
       </style>
