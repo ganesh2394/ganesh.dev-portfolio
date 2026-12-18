@@ -60,6 +60,10 @@ export const loginAdmin = async (req, res, next) => {
     );
 
     res.cookie("adminToken", token, getCookieOptions());
+    console.log("Cookie options:", getCookieOptions());
+    console.log("Cookie generated:", Boolean(token));
+
+    console.log("Set-Cookie header:", res.getHeaders()["set-cookie"]);
 
     return res.status(200).json({
       success: true,
