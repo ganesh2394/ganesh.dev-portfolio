@@ -8,7 +8,7 @@ import {
 
 import { Toaster } from "sonner";
 import { AdminAuthProvider } from "./context/AdminAuthContext";
-import { Suspense } from "react";
+import { lazy, Suspense } from "react";
 
 import "./App.css";
 
@@ -18,14 +18,15 @@ import ScrollToTop from "./components/ScrollToTop";
 
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 
-import HomePage from "./pages/HomePage";
-import AboutPage from "./pages/AboutPage";
-import SkillsPage from "./pages/SkillsPage";
-import ProjectsPage from "./pages/ProjectsPage";
-import ContactPage from "./pages/ContactPage";
+const HomePage = lazy(() => import("./pages/HomePage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const SkillsPage = lazy(() => import("./pages/SkillsPage"));
+const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
 
-import AdminLoginPage from "./pages/admin/AdminLoginPage";
-import ResumeManagerPage from "./pages/admin/ResumeManagerPage";
+const AdminLoginPage = lazy(() => import("./pages/admin/AdminLoginPage"));
+
+const ResumeManagerPage = lazy(() => import("./pages/admin/ResumeManagerPage"));
 
 // Page loading fallback
 
@@ -81,7 +82,7 @@ function AppLayout() {
   const isPrivateLayout = isAdminRoute || isLoginRoute;
 
   return (
-    <Suspense fallback={PageLoader}>
+    <Suspense fallback={<PageLoader />}>
       <>
         <ScrollToTop />
 
