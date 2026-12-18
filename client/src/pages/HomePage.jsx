@@ -233,6 +233,7 @@ const HomePage = () => {
 
   const hasGithub = isValidUrl(personalInfo.github);
   const hasLinkedin = isValidUrl(personalInfo.linkedin);
+  const resumeUrl = primaryResume?.secureUrl || "/resume/ganeshprasad_sft.pdf";
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#070d19] font-sans text-slate-100">
@@ -252,7 +253,6 @@ const HomePage = () => {
       >
         <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2 lg:gap-10">
           {/* Hero content */}
-
           <motion.div
             initial="hidden"
             animate="visible"
@@ -301,10 +301,8 @@ const HomePage = () => {
                   className="transition-transform group-hover:translate-x-1"
                 />
               </Link>
-
-              {primaryResume?.secureUrl && (
                 <a
-                  href={primaryResume.secureUrl}
+                  href={resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/70 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-slate-800"
@@ -312,7 +310,7 @@ const HomePage = () => {
                   <Download size={17} />
                   View Resume
                 </a>
-              )}
+             
             </motion.div>
 
             {/* Social links */}
@@ -365,8 +363,6 @@ const HomePage = () => {
             </motion.div>
           </motion.div>
 
-          {/* Developer visual */}
-
           {/* Developer Profile Photo */}
 
           <motion.div
@@ -390,6 +386,11 @@ const HomePage = () => {
                   <img
                     src="/images/ganesh-profile.jpg"
                     alt="Ganesh Prasad - Full Stack Developer"
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
+                    width="400"
+                    height="500"
                     className="aspect-[4/5] w-full object-cover object-center transition-transform duration-700 hover:scale-105"
                     onError={(e) => {
                       e.currentTarget.style.display = "none";

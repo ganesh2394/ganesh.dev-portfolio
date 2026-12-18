@@ -171,7 +171,8 @@ function SectionHeading({ eyebrow, title, description }) {
 function AboutPage() {
   const shouldReduceMotion = useReducedMotion();
   const [primaryResume, setPrimaryResume] = useState(null);
-
+  const resumeUrl = primaryResume?.secureUrl || "/resume/ganeshprasad_sft.pdf";
+  
   useEffect(() => {
     const fetchPrimaryResume = async () => {
       try {
@@ -239,9 +240,9 @@ function AboutPage() {
 
             {/* Buttons */}
             <div className="mt-8 flex flex-wrap gap-4">
-              {primaryResume?.secureUrl && (
+              
                 <a
-                  href={primaryResume.secureUrl}
+                  href={resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3 font-semibold text-white shadow-lg shadow-cyan-500/20 transition duration-300 hover:-translate-y-1 hover:shadow-cyan-500/30"
@@ -249,7 +250,6 @@ function AboutPage() {
                   <Download size={18} />
                   Download Resume
                 </a>
-              )}
 
               <Link
                 to="/contact"

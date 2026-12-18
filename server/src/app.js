@@ -12,6 +12,7 @@ app.use(helmet());
 
 // Allowed frontend origins
 const allowedOrigins = [
+  "https://ganeshprasad9423.vercel.app",
   "https://ganeshdev-portfolio-ten.vercel.app",
   "http://localhost:5173",
 ];
