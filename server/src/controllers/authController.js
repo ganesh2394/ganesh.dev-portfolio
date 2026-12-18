@@ -2,13 +2,17 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import Admin from "../models/Admin.js";
 
-const getCookieOptions = () => ({
-  httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "lax",
-  maxAge: 24 * 60 * 60 * 1000,
-  path: "/",
-});
+const getCookieOptions = () => {
+  const isProduction = process.env.NODE_ENV === "production";
+
+  return {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    maxAge: 24 * 60 * 60 * 1000,
+    path: "/",
+  };
+};
 
 // ADMIN LOGIN
 export const loginAdmin = async (req, res, next) => {
@@ -56,6 +60,10 @@ export const loginAdmin = async (req, res, next) => {
     );
 
     res.cookie("adminToken", token, getCookieOptions());
+    console.log("Cookie options:", getCookieOptions());
+    console.log("Cookie generated:", Boolean(token));
+
+    console.log("Set-Cookie header:", res.getHeaders()["set-cookie"]);
 
     return res.status(200).json({
       success: true,
