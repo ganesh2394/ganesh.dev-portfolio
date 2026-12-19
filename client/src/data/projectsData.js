@@ -67,6 +67,38 @@ export const projects = [
     accent: "cyan",
     icon: Globe,
   },
+  {
+    id: 3,
+    title: "DevTracker",
+    category: "Full Stack",
+    subtitle: "Developer Job Application Tracker",
+    description:
+      "A modern full-stack MERN and TypeScript web application built to help developers organize job applications, track interview stages, and monitor career progress in one clean workspace.",
+    problem:
+      "Managing multiple job applications, interview dates, HR contacts, and offer statuses across scattered spreadsheets makes it easy to miss follow-ups.",
+    solution:
+      "I built a secure full-stack application with JWT authentication, interactive pipeline analytics, smart status filters, and detailed job record management.",
+    features: [
+      "Unified application dashboard with live pipeline metrics",
+      "Status tracking across Applied, Interview, Offer, and Rejected stages",
+      "Smart search and instant filtering by company, role, or work mode",
+      "Secure JWT authentication and private user workspaces",
+    ],
+    technologies: [
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+    ],
+    github: "https://github.com/ganesh2394/devtracker-job-portal",
+    liveDemo: "https://devtracker-ganesh.vercel.app/",
+    image: "/projects/devtracker-jobportal.jpg",
+    imageAlt: "DevTracker job application dashboard preview",
+    accent: "blue",
+    icon: BriefcaseBusiness,
+  }
 ];
 
 // --- PROJECT FILTERS ---
