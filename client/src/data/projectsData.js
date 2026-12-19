@@ -1,5 +1,5 @@
 
-import { Layers, Globe } from "lucide-react";
+import { BriefcaseBusiness, Layers, Globe } from "lucide-react";
 
 // --- PROJECT DATA ---
 export const projects = [
